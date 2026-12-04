@@ -15,47 +15,21 @@ export function HomeHero() {
         className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-center px-5 pb-[18vh] pt-6 font-geist sm:px-8 lg:pl-24"
       >
         <div className="min-w-0 max-w-[860px]">
-          <p className="mb-7 inline-flex items-center gap-2.5 font-jb text-[12px] uppercase tracking-[0.18em] text-hp-lilac-soft">
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-hp-violet shadow-[0_0_0_4px_rgba(196,161,255,.18)]"
-            />
-            {h.badge}
-          </p>
-
           <h1
             id="hero-title"
-            className="m-0 text-[clamp(2.4rem,1.2rem+3.8vw,4.4rem)] font-medium leading-[0.98] tracking-[-0.03em] text-hp-lilac [font-feature-settings:'ss01']"
+            className="m-0 text-[clamp(2.4rem,1.2rem+3.8vw,4.4rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-hp-lilac [font-feature-settings:'ss01']"
           >
+            {/* One colour; the closing dot is the single violet accent. */}
             <span className="block">{profile.name}</span>
-            <span className="block text-hp-lilac-soft">{h.roleAccent}</span>
-            <span className="block text-hp-violet">
+            <span className="block">{h.roleAccent}</span>
+            <span className="block">
               {h.roleRest}
-              <span className="text-hp-lilac">.</span>
+              <span className="text-hp-violet">.</span>
             </span>
           </h1>
 
-          <p className="m-0 mt-5 font-jb text-[13px] uppercase tracking-[0.16em] text-hp-lilac-soft">
-            {h.focus.split(" · ").map((part, i, all) => (
-              <span key={part}>
-                {/* The dot stays on the line it follows, so a wrap never starts with one. */}
-                <span className="whitespace-nowrap">
-                  {part}
-                  {i < all.length - 1 ? (
-                    <span aria-hidden="true" className="text-hp-violet">
-                      {" ·"}
-                    </span>
-                  ) : null}
-                </span>
-                {i < all.length - 1 ? " " : null}
-              </span>
-            ))}
-          </p>
-
-          <p className="mt-6 max-w-[52ch] text-[clamp(0.98rem,0.92rem+0.3vw,1.08rem)] leading-relaxed text-hp-lilac-soft">
+          <p className="mt-6 max-w-[52ch] text-[clamp(1.05rem,0.95rem+0.4vw,1.25rem)] leading-relaxed text-hp-lilac-soft">
             {h.pitch}
-            <span className="mt-1 block">{h.pitchMore}</span>
-            <span className="mt-1 block font-medium text-hp-lilac">{h.pitchStrong}</span>
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
@@ -75,12 +49,12 @@ export function HomeHero() {
             </a>
           </div>
 
-          <p className="mt-10 font-jb lg:whitespace-nowrap text-[13px] leading-[1.8] text-hp-lilac-dim">
+          <p className="mt-10 font-jb lg:whitespace-nowrap text-[13px] leading-[1.8] text-hp-lilac-soft">
             {h.shippedFor}{" "}
             {h.clients.map((client, i) => (
               <span key={client}>
                 {i > 0 ? <span aria-hidden="true"> · </span> : null}
-                <span className="text-hp-lilac-soft">{client}</span>
+                <span className="text-hp-lilac">{client}</span>
               </span>
             ))}
           </p>
